@@ -42,7 +42,7 @@ interface ProcessResult {
  * @returns The exit code and output; a nonzero exit resolves rather than rejects.
  * @remarks `NODE_ENV` and `VITEST` aren't passed on, so the script runs as it does from a terminal. Node's own warnings are silenced, so stderr holds only what the script wrote.
  */
-export const runNode = async (
+const runNode = async (
   args: string[],
   options: { cwd?: string; env?: Record<string, string | undefined> } = {}
 ): Promise<ProcessResult> => {

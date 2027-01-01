@@ -103,6 +103,10 @@ interface InboundContextOptions {
   thread?: Partial<SlackThread>;
 }
 
+const activeTurnOperations = {
+  activeTurn: unsupported("active turn inspection"),
+};
+
 /**
  * Builds the context supplied to Slack inbound message hooks.
  *
@@ -113,10 +117,11 @@ export const inboundContext = ({
   slack,
   thread,
 }: InboundContextOptions = {}): SlackInboundMessageContext => ({
+  ...activeTurnOperations,
   cancel: unsupported("session cancellation"),
   clear: unsupported("session clearing"),
   compact: unsupported("session compaction"),
-  end: unsupported("session ending"),
+  end: unsupported("session end"),
   isBotMentioned: vi
     .fn<SlackInboundMessageContext["isBotMentioned"]>()
     .mockReturnValue(false),

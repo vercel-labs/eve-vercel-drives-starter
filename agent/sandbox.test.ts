@@ -3,6 +3,7 @@ import { VercelSandbox } from "eve/sandbox/vercel";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MockInstance } from "vitest";
 
+import { DRIVE_NAME } from "./lib/drive";
 import sandbox, { environment } from "./sandbox";
 
 type Session = Awaited<ReturnType<typeof environment.open>>;
@@ -59,13 +60,10 @@ describe("session sandbox", () => {
     open.mockResolvedValue(mounted);
 
     await expect(sandbox(context)).resolves.toBe(mounted);
-    expect(open).toHaveBeenCalledOnce();
-    const [[options]] = open.mock.calls;
-    expect(options).toHaveProperty(["mounts", "/drive"], {
-      drive: "eve-drive",
-      mode: "snapshot",
+    expect(open).toHaveBeenCalledExactlyOnceWith({
+      mounts: { "/drive": { drive: DRIVE_NAME, mode: "snapshot" } },
+      networkPolicy: "deny-all",
     });
-    expect(options).toHaveProperty("networkPolicy", "deny-all");
   });
 
   it("falls back to a sandbox without the Drive, still without network access, when the mount fails", async () => {
