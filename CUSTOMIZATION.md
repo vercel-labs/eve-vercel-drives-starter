@@ -288,12 +288,12 @@ Excluded users can still interact with the agent; this setting only skips their 
 To use the agent only through eve's HTTP channel, which `pnpm dev` uses, delete the Slack files:
 
 ```sh
-rm agent/channels/slack.ts agent/lib/testing/slack.ts agent/lib/utils/env.ts agent/lib/values.ts
+rm agent/channels/slack.ts agent/lib/testing/slack.ts agent/lib/values.ts
 rm -r agent/lib/integrations
 pnpm remove @vercel/connect
 ```
 
-`env.ts` and `values.ts` are used only by the Slack integration. Then update the remaining Slack references:
+`values.ts` is used only by the Slack integration. Then update the remaining Slack references:
 
 - In [agent/instructions.md](agent/instructions.md), the identity and the examples that mention Slack threads.
 - In [README.md](README.md), the `connect` parameter in the Deploy button URL, the Slack row in the tech stack table, and the Slack row in the customization table.
